@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@import "tw-animate-css";
+
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans:
+    "Montserrat", sans-serif,
+    "Roboto", sans-serif;
+
+--font-heading: "Montserrat", serif;
+--font-main: "Roboto", "sans-serif";
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+    --color-main: var(--main);
+    --color-border: var(--border);
+    --color-text-accent: var(--text-accent);
+    --color-text-normal: var(--text-normal);
+    --color-text-heading: var(--text-heading);
+    --color-text-quiet: var(--text-quiet);
+    --color-dialog-backdrop: var(--dialog-backdrop);
+    --color-surface-raised: var(--surface-raised);
+    --color-surface-default: var(--surface-default);
+}
+
+:root {
+  --main: #4E7CE4;
+  --border: #666;
+  --text-accent: #fff;
+  --text-normal: #666666     ;
+  --text-heading: #333333;
+  --text-quiet: #999;
+  --dialog-backdrop: #000000;
+  --surface-raised: #fff;
+  --surface-default: #FAFAFA;
+}
+
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  /* body {
+    @apply  ;
+  } */
+}
