@@ -28,9 +28,9 @@ export default function Footer(props: z.infer<typeof footerSchema>) {
     const normalizedItemUrl = itemUrl.replace(/\/$/, '');
     const normalizedCurrentUrl = window.location.pathname.replace(/\/$/, '');
     return normalizedItemUrl === normalizedCurrentUrl;
-  }
+    }
 
-  return (
+    return (
     <>
     <footer className="bg-surface-raised py-9 sm:py-13 text-text-heading font-heading">
         <div className="container mx-auto px-5 flex flex-col gap-y-7 sm:gap-y-10 items-center">
@@ -70,39 +70,37 @@ export default function Footer(props: z.infer<typeof footerSchema>) {
                     </li>
                 ))}
             </ul>
-          {/* Socials */}
 
-    <ul className="flex gap-x-2.5 sm:gap-x-4 max-sm:text-sm">
+          {/* Socials */}
+            <ul className="flex gap-x-2.5 sm:gap-x-4 max-sm:text-sm">
                 {socials.map((social, index) => (
                     <li key={index}>
-
-                        <p>
-
-                            {social.name}
-                        </p>
-
+                        <a
+                            href={typeof social.url === 'string' ? social.url : social.url.url}
+                            className="text-text-accent btnmain rounded-full center size-7 sm:size-9.5 overflow-hidden animation"
+                        >
+                            {social.icon}
+                        </a>
                     </li>
                 ))}
-    </ul>
-
+            </ul>
             <div className="w-full border-b border-main"></div>
-
-          {/* Copyright */}
+        {/* Copyright */}
             <p className="max-md:text-xs text-sm text-center">
-            Copyright{" "}
-            <a
-                href="https://divotek.com.ua"
-                title="Divotek"
-                className="hover:text-main transition-all"
-            >
-              Divotek
-            </a>{" "}
-            Inc © 2025. All Right Reserved
-          </p>
+                Copyright{" "}
+                <a
+                    href="https://divotek.com.ua"
+                    title="Divotek"
+                    className="hover:text-main transition-all"
+                >
+                    Divotek
+                </a>{" "}
+                Inc © 2025. All Right Reserved
+            </p>
         </div>
-      </footer>
+    </footer>
     </>
-  );
+);
 }
 
 export { footerSchema };
